@@ -33,10 +33,17 @@ LIGHT = (228, 224, 212)
 GREEN = (31, 122, 63)
 ORANGE = (204, 102, 0)
 
-SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-SERIF_R = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-SANS = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-SANS_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+# Fonts are vendored in fonts/ beside this script so the run works on any
+# machine (the make.fun server image has no /usr/share/fonts). The system
+# path is only a fallback when a vendored file is missing.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+def _font_path(name, sysdir):
+    p = os.path.join(_HERE, "fonts", name)
+    return p if os.path.exists(p) else sysdir + name
+SERIF = _font_path("DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/dejavu/")
+SERIF_R = _font_path("DejaVuSerif.ttf", "/usr/share/fonts/truetype/dejavu/")
+SANS = _font_path("LiberationSans-Regular.ttf", "/usr/share/fonts/truetype/liberation/")
+SANS_B = _font_path("LiberationSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/")
 
 
 def font(path, size):
